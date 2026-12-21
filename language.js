@@ -6,19 +6,21 @@ export function toggle(){
 }
 const labels={
   scope:['Bluffing','Read the face-up cards and predict a rival’s hand before the reveal.',[
-    'Start with 24 points. Each of six rounds uses four sets of cards numbered 1–9. You get one open and one hidden card, plus two shared cards. Your best three count.',
+    'Start with 36 points. Each of six rounds uses four sets of cards numbered 1–9. You get one open and one hidden card, plus two shared cards. Your best three count.',
     'Three of a kind beats a straight, then a pair, then high card. Compare the highest cards to break ties, comparing pairs first. Straights cannot wrap around.',
-    'Commit 1–3 points in secret. You can spend one extra point to predict a rival’s best hand type. A hit rules them out of the pot. The fee is spent either way and stays out of the pot.',
+    'The second shared card appears after betting once. After both betting rounds, predict a hand or pass. You can spend one extra point to predict a rival’s best hand type. A hit rules them out of the pot. The fee is spent either way and stays out of the pot.',
     'The strongest eligible hand takes the pot. If everyone is hit, all hands count. Ties split the pot. The highest total after six rounds wins.']],
   sum:['Arithmetic','Pick three cards and aim for the less crowded of two targets.',[
     'Play five rounds. Each round gives you four random digits from 1 to 9 and reveals two targets, one low and one high.',
     'Pick a target, then alternate between three different cards and two operators. Calculate strictly left to right. Negative and fractional results are allowed. Submissions are final.',
-    'The closest players split six points per target. If everyone chooses the same target, that side gets all twelve. Highest total wins.']],
+    'Start with 30 points. Your fourth card appears after the first betting round. After the second, submit your equation. Closest entries split half the pot per target. One occupied target takes it all. Highest total wins.']],
   mill:['Strategy','Make a line of three to remove a rival piece. Keep an escape route open.',[
+    'First to two wins. Pick the starting player before each game. White starts. Each turn lasts 90 seconds including captures. Running out of time loses the game.',
     'White starts. Take turns placing nine pieces each, then slide a piece along a line to an adjacent empty point. With three pieces left you can fly to any empty point.',
     'Line up three pieces to form a mill and remove one opposing piece. Pieces in mills are protected unless all are in mills. A double mill removes just one piece.',
-    'Win by reducing your opponent to two pieces or blocking every move. Three repetitions of the same position and turn, or 200 turns, make a draw.']],
+    'Win by reducing your opponent to two pieces or blocking every move. When one player has three pieces and trails, more than ten turns without a capture costs them the game. Otherwise three repetitions or 200 turns draw the game. Replay draws.']],
   tiger:['Pursuit','Four tigers hunt. Twenty goats close in. Can you block every escape?',[
+    'Play two boards with roles reversed. On A, goats move then tigers move. Switch to B for the same pair of moves, then back to A. Win either board to win the match. Each turn has a 90-second limit. Running out of time loses the match.',
     'Goats start and place one goat each turn. After all twenty are placed, move a goat one step along a line. Tigers start in the four corners.',
     'Each tiger can move one step or jump over an adjacent goat along a straight line onto an empty point, capturing it. Only one capture per turn.',
     'Tigers win by taking five goats. Goats win by trapping all tigers. A player with no move loses. Three repetitions of the same position and turn, or 200 turns, make a draw.']]
@@ -29,7 +31,14 @@ export function catalogue(){
     return [key,en?{...g,tag,intro,rules,title:g.en,en:'Table 0'+(i+1)}:g]
   }))
 }
+for(const k of ['scope','sum'])labels[k][2].unshift('Ante one point per hand. Check or call, raise by one, or fold. Two betting rounds with up to two raises each. The last player standing takes the pot.')
 const words={
+  "连接超时": "Connection timed out.",
+  "已重新连接": "Reconnected.",
+  "连接中断，请重新加入": "Disconnected. Please rejoin.",
+  "此座位已在其他页面打开": "This seat is open in another tab.",
+  "未找到房间或房间已过期": "Room not found or expired.",
+  "房间码冲突，请重试": "Code taken. Please try again.",
   "关闭": "Close",
   "今晚玩什么": "What shall we play",
   "？": "?",
@@ -41,7 +50,7 @@ const words={
   "房间码": "Room code",
   "6 位房间码": "6-character code",
   "正在连接联机服务": "Connecting to the network",
-  "房主关闭或刷新页面后，房间将解散。": "The room closes if the host leaves or reloads.",
+  "房主离开，管理权自动移交。空房保留 24 小时。": "Hosting passes to another player when you leave. Empty rooms last 24 hours.",
   "位置": "Point",
   "已提交 ·": "Locked in ·",
   "，等待其他玩家": ". Waiting for other players",
@@ -60,8 +69,8 @@ const words={
   "规则": "Rules",
   "知道了": "Got it",
   "单人练习": "Practice",
-  "开房后分享链接或房间码。房主请保持页面开启。": "Share your room code or invite link. Keep this tab open while hosting.",
-  "输入好友给你的房间码。断线后请在原标签页用相同昵称重进。": "Enter your friend’s code. To reconnect, use the same nickname in the original tab.",
+  "分享链接或房间码。所有人离开后，房间保留 24 小时。": "Share a link or code. Empty rooms are saved for 24 hours.",
+  "输入房间码。重连时请使用原浏览器与昵称。": "Enter the room code. Rejoin in the same browser with the same nickname.",
   "请输入昵称": "Enter a nickname",
   "房间码为六位字母或数字，不含 I、O、0、1": "Use six letters or numbers, excluding I, O, 0 and 1.",
   "正在创建房间…": "Creating room…",
@@ -102,7 +111,7 @@ const words={
   "本局和棋": "Draw",
   "再来一局": "Play again",
   "等待房主重新开局": "Waiting for a rematch",
-  "有玩家离线，等待重连。房主也可以返回候场室重新组局。": "A player is offline. Wait for them to reconnect or have the host return to the lobby.",
+  "有人离线。对局中离线满 60 秒后由电脑代打，重连即可接手。": "Player offline. After 60 seconds a bot fills in until they return.",
   "选择要吃掉的棋子": "Choose a piece to capture",
   "点击空位落子": "Choose an empty point",
   "选择自己的棋子": "Choose one of your pieces",
@@ -139,16 +148,16 @@ const words={
   "选一款游戏，点「创建房间」，输入昵称。想先熟悉玩法，也可以选「单人练习」。": "Choose a game, select Create room, then enter a nickname. Choose Practice to try it against a bot.",
   "把房间码或邀请链接发给朋友。朋友点「加入房间」入座，房主可以添加电脑陪练。": "Share your code or link. Friends can select Join room and hosts can add bots.",
   "两人以上即可开始。房主负责切换轮次、再来一局或返回候场室。": "Start with two or more players. The host advances rounds, starts rematches and can return everyone to the lobby.",
-  "房间由房主浏览器托管，请只和信任的朋友玩。联机使用 PeerJS 和点对点连接，可能向其他玩家暴露网络地址。房主刷新或关闭页面就会解散房间。": "Play with trusted friends. The host’s browser holds the game state. PeerJS connects players directly, which may reveal network addresses. The room closes when the host leaves or reloads.",
+  "由 Cloudflare 保存对局和昵称。房主离开后自动移交管理权，掉线 60 秒后电脑可临时代打。使用同一浏览器和昵称重连。所有人离开后暂停，24 小时后清理。": "Cloudflare stores names and game state. Hosting passes to an online player. After 60 seconds offline a bot can cover your moves. Rejoin in the same browser with your nickname. Empty rooms pause and expire after 24 hours.",
   "已复制邀请链接": "Invite link copied",
   "已复制房间码": "Room code copied",
   "返回候场室？": "Back to the lobby?",
   "结束练习？": "End practice?",
   "离开房间？": "Leave room?",
   "解散房间？": "Close room?",
-  "本局进度会丢失，在线玩家将一起返回候场室。": "Progress will be lost. Everyone online will return to the lobby.",
+  "本局进度会丢失，所有玩家将一起返回候场室。": "Progress will be lost. All seats will return to the lobby.",
   "本局进度将丢失。": "Your progress will be lost.",
-  "进行中的游戏将暂停，你可以用原昵称重新加入。": "The game will pause. Rejoin using the same nickname.",
+  "你可以在原浏览器使用原昵称重新加入。其他玩家仍在线时，60 秒后电脑将临时代打。": "Rejoin with the same nickname in this browser. If others stay, a bot can take your turns after 60 seconds.",
   "房间内所有玩家将断开连接。": "All players will be disconnected.",
   "确认": "Confirm",
   "已离开房间": "You have left the room.",

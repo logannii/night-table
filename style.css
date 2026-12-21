@@ -42,3 +42,20 @@ html:lang(en) .invite button{padding:8px}
 @media(max-width:1170px){html:lang(en) .actions svg{display:none}}
 @media(max-width:700px){.help{font-size:0;gap:0}.help svg{display:block!important}html:lang(en) .brand span{font-size:17px;max-width:50px;text-align:left}nav.row{gap:5px}nav .language{padding:7px}html:lang(en) .filters button{font-size:13px}html:lang(en) .details h2{font-size:26px}}
 @media(max-width:380px){nav button,nav .plain{font-size:12px;padding:8px 6px}.help.plain{font-size:0}html:lang(en) .brand span{display:none}.invite{flex-wrap:wrap}}
+#turnClock{white-space:nowrap;color:#a13b2d;font:700 21px monospace;font-variant-numeric:tabular-nums}
+.boards{display:grid;gap:12px;margin-top:14px}
+.dual{grid-template-columns:repeat(2,minmax(0,1fr))}
+.dual section{border-radius:12px;padding:10px;text-align:center;border:2px solid var(--border)}
+.dual .current{border-color:#15685d;background:#eef7ef}
+.dual h4,.dual p{margin:0;font-size:14px}
+.dual h3,.dual .spacer{display:grid;place-items:center;min-height:45px;font-size:14px;margin:0}
+.dual .piece{font-size:14px}
+.between{margin:12px 0;background:#f8ebc9;padding:15px;border-radius:10px}
+.lobby .choices,.between .choices{justify-content:center}
+.lobby .choices button{width:auto;margin:0}
+@media(max-width:760px){.dual{grid-template-columns:1fr}.dual .current{order:-1}.dual .spacer{min-height:0}.dual section:not(.current) .board{width:70%}}
+.acting{box-shadow:0 0 0 2px #f3cf77;background:#ffffff17;border-radius:8px}
+.hands>div{padding:5px}
+.history{font-size:13px;margin:12px 0 0}
+.options{text-align:right}.recent{margin-bottom:10px}
+@media(max-width:600px){.options{width:100%}.recent{width:100%}.choices .grow{min-width:80px}}
