@@ -40,7 +40,7 @@ ${disc(-79,-56,17,'#ed7b32')}${disc(-77,-52,11,ink)}
 <path fill="#10192a" d="M-65-15Q-28-13-17 15Q-50 11-65-15M-22 31H1V67L-26 56L-5 55Z"/>
 <path fill="${gold}" d="M-51-7Q-35-4-27 7Q-47 4-51-7"/>${disc(-39,-1,3,ink)}
 <path stroke="${ivory}" stroke-width="1.5" d="M-34 42L-116 33M-39 47L-122 54M-38 53L-108 75"/>
-</g>`).join('')}</g>`+star(47,53,11)+star(265,37,8)
+</g>`)}</g>`+star(47,53,11)+star(265,37,8)
 }
 export function cover(k){
  return `<svg aria-hidden="true" class="cover" viewBox="0 0 320 270" xmlns="http://www.w3.org/2000/svg">${covers[k]}<filter id="grain-${k}"><feTurbulence type="fractalNoise" baseFrequency=".65" numOctaves="3" stitchTiles="stitch"/></filter><rect width="100%" height="100%" opacity=".17" filter="url(#grain-${k})" style="mix-blend-mode:overlay"/></svg>`

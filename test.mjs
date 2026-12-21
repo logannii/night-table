@@ -84,3 +84,29 @@ test('room, simultaneous moves, guest reconnect and private views',()=>{
   assert.equal(host.game.moves[1],false)
   room.close()
 })
+
+test('both languages render every game, rules and practice table',async()=>{
+  const store=new Map()
+  globalThis.localStorage={getItem:k=>store.get(k),setItem:(k,v)=>store.set(k,v)}
+  const nodes={},listeners={}
+  globalThis.document={documentElement:{},querySelector:q=>q==='#entry'?null:nodes[q]??={setAttribute(){},lastElementChild:{},showModal(){},close(){},querySelector:()=>({focus(){}})},addEventListener:(e,fn)=>listeners[e]=fn}
+  globalThis.window={addEventListener(){}}
+  globalThis.location={hash:''}
+  globalThis.history={replaceState(){}}
+  await import('./app.js')
+  const click=action=>listeners.click({target:{closest:()=>({dataset:{do:action}})}})
+  for(const lang of ['zh-CN','en']){
+    assert.equal(document.documentElement.lang,lang)
+    for(const k in games){
+      const name=lang==='en'?games[k].en:games[k].title
+      assert(nodes['#app'].innerHTML.includes(name))
+      await click('rules:'+k)
+      assert(nodes['#box'].innerHTML.includes(name))
+      await click('practice:'+k)
+      assert(nodes['#app'].innerHTML.includes(name))
+      if(lang==='en')assert(!/[一-龥]/u.test(nodes['#app'].innerHTML))
+      await click('cancel')
+    }
+    await click('lang')
+  }
+})

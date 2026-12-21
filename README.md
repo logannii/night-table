@@ -2,7 +2,7 @@
 
 [打开桌游大厅](https://logannii.github.io/night-table/)
 
-简体中文浏览器桌游。无需注册，所有分数仅在当局有效。点击卡片查看规则，选择「单人练习」或「创建房间」。房主可以分享六位房间码或邀请链接，至少两位玩家即可开始，可用电脑陪练补位。
+中英双语浏览器桌游。无需注册，所有分数仅在当局有效。点击卡片查看规则，选择「单人练习」或「创建房间」。房主可以分享六位房间码或邀请链接，至少两位玩家即可开始，可用电脑陪练补位。
 
 | 游戏 | 人数 | 玩法 |
 | --- | --- | --- |
@@ -27,3 +27,9 @@
 - engine.js 处理规则、结算、电脑玩家和个人视图。
 - room.js 管理房间、重连及 PeerJS 通道。
 - app.js、art.js、style.css 和 index.html 提供界面与插画。
+
+## English
+
+[Play Night Table](https://logannii.github.io/night-table/). Choose **EN** in the header or invite form. Each player can switch language independently, even during a game. Choose **Create room** and share the code, or select **Practice** for a bot match. Blind Shot and Split Summit are original games for 2–6 players. Nine Men’s Morris and Bagh Chal are traditional games for two.
+
+Keep the host tab open. The host has the full game state, so play with friends you trust. WebRTC may reveal network addresses. PeerJS Cloud handles signalling. Some networks block peer connections. Guests can rejoin in the original tab with their nickname and code. No real money or persistent accounts.

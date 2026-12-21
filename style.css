@@ -29,3 +29,16 @@ li{margin:14px 0;font-size:15px;line-height:1.75}ol{padding-left:20px}label{disp
 @media(max-width:1100px){.shelf{gap:13px}.details{padding:15px}.details small{font-size:10px;letter-spacing:0}.actions button{padding:10px}.table{grid-template-columns:minmax(0,1fr) 255px}}
 @media(max-width:960px){.shelf{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.details{padding:21px}.intro{align-items:start;flex-direction:column;gap:23px;margin:32px 0 22px}.table{display:flex;flex-direction:column;align-items:stretch}.panel,aside{padding:20px}.cover{max-height:unset}}
 @media(max-width:600px){.brand span{display:none}header .wrap{height:70px}.brand{font-size:20px;gap:7px}.brand svg{width:34px}.row{gap:7px}nav button,nav .plain,.invite button{padding:9px 10px;font-size:14px}nav .plain svg{display:none}.intro{gap:18px}.intro p{font-size:15px;margin-top:9px}.filters{width:100%}.filters button{flex:1;padding:8px 0}.shelf{grid-template-columns:1fr}.art .cover{margin:-6% 0}.details{padding:18px 20px}.details p{margin:10px 0 17px}h2{font-size:26px}.details small{font-size:12px;letter-spacing:.08em}.roomtitle{flex-wrap:wrap;margin:20px 0 12px}.invite{width:100%;justify-content:space-between}.invite .plain{padding-left:0}.invite strong{font-size:18px}.panel,aside{padding:15px}.table{gap:14px}.choices button{padding:7px 10px}.player,.report{padding:10px 0}.report{font-size:13px}.report b{max-width:24%}.tile{width:50px;height:52px}footer{flex-wrap:wrap;margin-top:25px}dialog{padding:24px}dialog h2{font-size:23px}.lobby .cover{width:120px}.lobby button{margin-top:14px}.win{font-size:15px}.hands{font-size:12px}.hands .card{width:30px;height:42px}.hands>div{max-width:80px}}
+.language{font-size:13px;padding:7px 10px;border-color:#c9c8bf}
+dialog .language{position:absolute;right:52px;top:15px;padding:4px 9px}
+dialog:has(.language) h2{margin-top:22px}
+html:lang(en) .brand{font-size:0;gap:0}
+html:lang(en) .brand span{display:inline;margin-left:10px;font:800 23px/1.1 Arial,sans-serif;letter-spacing:-.04em;text-transform:none}
+html:lang(en) .details h2{font-size:clamp(20px,1.85vw,26px)}
+html:lang(en) .details .actions button{padding:11px 8px;font-size:14px}
+html:lang(en) .intro{flex-wrap:wrap}
+html:lang(en) .invite{flex-wrap:wrap}
+html:lang(en) .invite button{padding:8px}
+@media(max-width:1170px){html:lang(en) .actions svg{display:none}}
+@media(max-width:700px){.help{font-size:0;gap:0}.help svg{display:block!important}html:lang(en) .brand span{font-size:17px;max-width:50px;text-align:left}nav.row{gap:5px}nav .language{padding:7px}html:lang(en) .filters button{font-size:13px}html:lang(en) .details h2{font-size:26px}}
+@media(max-width:380px){nav button,nav .plain{font-size:12px;padding:8px 6px}.help.plain{font-size:0}html:lang(en) .brand span{display:none}.invite{flex-wrap:wrap}}
