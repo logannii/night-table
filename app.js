@@ -65,7 +65,11 @@ function rules(k){
 }
 function join(k='',invite='',error=''){
   const g=games[k]
+  const warning=practice
+    ?(en?'Joining will end your practice game.':'加入新房间将结束当前练习。')
+    :(en?'Joining will leave your current room.':'加入新房间将离开当前房间。')
   modal(`<small>${g?g.en:'NIGHT TABLE'}</small><h2>${g?(en?'Create room · '+g.title:g.title+' · 创建房间'):t('加入房间')}</h2>
+  ${S?'<p>'+warning+'</p>':''}
   ${langButton()}<form id="entry" data-kind="${k}">
   <label>${t('昵称')}<input name="nick" required maxlength="12" autocomplete="off" placeholder="${t('朋友怎么称呼你？')}" value="${esc(localStorage.getItem('nt-name')||'')}"></label>
   ${g?info(g):`<label>${t('房间码')}<input name="room" placeholder="${t('6 位房间码')}" maxlength="6" required autocapitalize="characters" autocomplete="off" value="${esc(invite)}"></label>`}
@@ -81,6 +85,8 @@ box.onsubmit=e=>{
   if(!name||!k&&(r.length!==6||[...r].some(c=>!alphabet.includes(c)))){
     $('.warn').textContent=!name?t('请输入昵称'):t('房间码为六位字母或数字，不含 I、O、0、1');return
   }
+  if(S&&!practice&&r===room)return box.close()
+  if(link)clear()
   localStorage.setItem('nt-name',name);openRoom(k,name,r)
 }
 function clear(){
@@ -94,6 +100,9 @@ function openRoom(kind,name,r,solo=false){
   link=connect({room,kind,name,practice,render,note,fail:(message,wasIn)=>{const last=room;clear();join(wasIn?'':kind,wasIn?last:r,message)}})
 }
 box.oncancel=e=>{if(!S&&link){e.preventDefault();clear()}}
+box.onclose=()=>{
+  if(!box.open&&!S&&!link&&location.hash)history.replaceState(null,'',location.pathname)
+}
 const url=()=>location.origin+location.pathname+'#'+room
 function render(packet){
   clearInterval(ticker)
@@ -271,6 +280,14 @@ document.addEventListener('click',async e=>{
   if(a==='lock')return send({version:S.version,round:g.round,move:structuredClone(D)})
   draw()
 })
+function invitation(){
+  const invite=location.hash.slice(1).toUpperCase()
+  // Keep the current table connected and its URL shareable until the player joins.
+  if(S)history.replaceState(null,'',practice?location.pathname:'#'+room)
+  if(!/^[A-HJ-NP-Z2-9]{6}$/.test(invite)||(!practice&&invite===room))return
+  if(link&&!S)clear()
+  join('',invite)
+}
 home()
-const invite=location.hash.slice(1).toUpperCase()
-if(invite.length===6&&[...invite].every(x=>alphabet.includes(x)))join('',invite)
+window.addEventListener('hashchange',invitation)
+invitation()

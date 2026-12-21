@@ -139,11 +139,16 @@ test('both languages render every game, rules and practice table',async()=>{
   globalThis.localStorage={getItem:k=>store.get(k),setItem:(k,v)=>store.set(k,v)}
   const nodes={},listeners={}
   globalThis.document={documentElement:{},querySelector:q=>q==='#entry'?null:nodes[q]??={setAttribute(){},lastElementChild:{},showModal(){},close(){},querySelector:()=>({focus(){}})},addEventListener:(e,fn)=>listeners[e]=fn}
-  globalThis.window={addEventListener(){}}
-  globalThis.location={hash:''}
+  globalThis.window={addEventListener:(e,fn)=>listeners[e]=fn}
+  globalThis.location={hash:'',pathname:'/night-table/'}
   globalThis.history={replaceState(){}}
   await import('./app.js')
   const click=action=>listeners.click({target:{closest:()=>({dataset:{do:action}})}})
+  location.hash='#abcd23'
+  listeners.hashchange()
+  assert.match(nodes['#box'].innerHTML,/value="ABCD23"/)
+  await click('close')
+  location.hash=''
   for(const lang of ['zh-CN','en']){
     assert.equal(document.documentElement.lang,lang)
     for(const k in games){
@@ -153,6 +158,14 @@ test('both languages render every game, rules and practice table',async()=>{
       assert(nodes['#box'].innerHTML.includes(name))
       await click('practice:'+k)
       assert(nodes['#app'].innerHTML.includes(name))
+      const table=nodes['#app'].innerHTML
+      location.hash='#WXYZ45'
+      listeners.hashchange()
+      assert.match(nodes['#box'].innerHTML,/value="WXYZ45"/)
+      assert(nodes['#box'].innerHTML.includes(lang==='en'?'end your practice':'结束当前练习'))
+      await click('close')
+      assert.equal(nodes['#app'].innerHTML,table)
+      location.hash=''
       if(lang==='en')assert(!/[一-龥]/u.test(nodes['#app'].innerHTML))
       await click('cancel')
     }
