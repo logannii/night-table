@@ -1,4 +1,4 @@
-// Pure game logic. Only the host runs transitions. No DOM or transport dependencies.
+// Pure game logic shared by the room server and local practice.
 export const games = {
   scope: {title:'暗牌狙击',en:'Blind Shot',max:6,time:'10–15',tag:'心理博弈',intro:'读懂对手的明牌，在摊牌前狙击他的牌型。',rules:[
     '每人 36 分，共 6 轮。每轮从四套 1–9 中发两张公共牌，每人一明一暗。四张中自动取最强三张。',
@@ -115,7 +115,11 @@ function settle(g,walk=false){
   g.turn=null
   g.report.change=points.map((p,i)=>p-before[i])
   g.status=g.round===g.limit?'end':'reveal'
-  if(g.status==='end') g.winners=ids.filter(i=>Math.abs(points[i]-Math.max(...points))<1e-7)
+  // Folding removes a seat from this pot only. Every seat is ranked for the match.
+  if(g.status==='end'){
+    const top=Math.max(...points)
+    g.winners=seq(points.length).filter(i=>top-points[i]<1e-7)
+  }
 }
 // Graphs for both traditional boards. Coordinates in a 0..6 square.
 const ring=[[0,0],[3,0],[6,0],[6,3],[6,6],[3,6],[0,6],[0,3]]

@@ -61,6 +61,7 @@ for(const [kind,rules] of Object.entries(games))test(kind+' playable through fin
       })
     }
     assert.equal(g.status,'end');assert(g.winners)
+    if(!g.board)assert.deepEqual(g.winners,g.points.flatMap((p,i)=>Math.max(...g.points)-p<1e-7?[i]:[]))
     if(!g.board)assert(Math.abs(g.points.reduce((a,b)=>a+b)-(kind==='scope'?g.points.length*36-fees:g.points.length*30))<1e-6)
   }
 })
@@ -121,6 +122,17 @@ test('fold ends heads up and keeps folded cards private',()=>{
   assert.deepEqual(g.points,[35,37])
   assert.equal(view(g,1).cards[0][1],null)
   assert.equal(view(g,1).public[1],null)
+})
+for(const kind of ['scope','sum'])test(kind+' final fold only forfeits the pot, including an overall tie',()=>{
+  for(const lead of [2,6]){
+    const g=start(kind,2)
+    g.round=g.limit
+    g.points=[30+lead,30]
+    assert(act(g,0,{action:'fold'}))
+    assert.deepEqual(g.report.winners,[1])
+    assert.deepEqual(g.winners,lead===2?[0,1]:[0])
+    assert.equal(view(g,1).cards[0].at(-1)??null,null)
+  }
 })
 test('both languages render every game, rules and practice table',async()=>{
   const store=new Map()
